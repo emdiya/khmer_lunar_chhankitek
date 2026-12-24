@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Dart ${{ matrix.sdk }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            sdk: '3.11.0'
+          - os: ubuntu-latest
+            sdk: stable
+          - os: macos-latest
+            sdk: stable
+          - os: windows-latest
+            sdk: stable
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+        with:
+          sdk: ${{ matrix.sdk }}
+      - name: Install dependencies
+        run: dart pub get
+      - name: Check formatting with the minimum supported SDK
+        if: matrix.sdk == '3.11.0'
+        run: dart format --output=none --set-exit-if-changed lib test example tool
+      - name: Analyze
+        run: dart analyze --fatal-infos
+      - name: Check release metadata
+        run: dart run tool/check_release.dart
+      - name: Test
+        run: dart test
+      - name: Run flexible query example
+        run: dart run example/flexible_queries_example.dart
+      - name: Run New Year example
+        run: dart run example/khmer_new_year_example.dart
+      - name: Run calendar example
+        run: dart run example/khmer_lunar_chhankitek_example.dart
+      - name: Run nested example
+        run: dart run example/lib/main.dart
+      - name: Test additional timezones
+        if: matrix.os == 'ubuntu-latest' && matrix.sdk == 'stable'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for zone in America/New_York Asia/Kathmandu; do
+            TZ="$zone" dart test test/public_api_test.dart test/flexible_queries_test.dart test/new_year_dates_test.dart test/civil_date_formatting_test.dart
+          done
+      - name: Compile JavaScript example
+        if: matrix.os == 'ubuntu-latest' && matrix.sdk == 'stable'
+        run: dart compile js example/khmer_new_year_example.dart -o "${{ runner.temp }}/khmer-new-year.js"
+      - name: Validate package archive
+        if: matrix.os == 'ubuntu-latest' && matrix.sdk == 'stable'
+        run: dart pub publish --dry-run

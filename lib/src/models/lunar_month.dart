@@ -13,4 +13,12 @@ class LunarMonth {
   /// True for either Asadh month in a year with an intercalary month.
   final bool isLeapMonth;
   final int lengthDays;
+
+  /// A fresh JSON-compatible map of this lunar month.
+  Map<String, Object> toJson() => {
+    'index': index,
+    'name': name,
+    'isLeapMonth': isLeapMonth,
+    'lengthDays': lengthDays,
+  };
 }

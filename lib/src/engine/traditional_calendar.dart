@@ -1,3 +1,4 @@
+import '../models/khmer_new_year_dates.dart';
 import 'constant.dart';
 import '../errors/exceptions.dart';
 import '../models/khmer_lunar_date.dart';
@@ -285,6 +286,23 @@ class TraditionalCalendar {
       return (gregorianYear + 543 + 4) % 12;
     }
     return (gregorianYear + 544 + 4) % 12;
+  }
+
+  /// Traditional celebration dates, independent of official holiday schedules.
+  static KhmerNewYearDates newYear(int gregorianYear) {
+    validateYear(gregorianYear);
+    final start = _getKhmerNewYearDateTime(gregorianYear);
+    final first = DateTime.utc(start.year, start.month, start.day);
+    final info = KhmerNewYearCal(gregorianYear + 544 - 1182).khmerNewYear;
+    final count = info.newYearsDaySotins.first.angsar == 0 ? 4 : 3;
+    return KhmerNewYearDates(
+      mohaSankranta: first,
+      veareakVanabat: List.generate(
+        count - 2,
+        (index) => first.add(Duration(days: index + 1)),
+      ),
+      veareakLaeungSak: first.add(Duration(days: count - 1)),
+    );
   }
 
   static DateTime _getKhmerNewYearDateTime(int gregorianYear) {

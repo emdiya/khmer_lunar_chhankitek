@@ -16,3 +16,4 @@ export 'src/utils/khmer_digits.dart';
 export 'src/utils/date_format.dart';
 export 'src/utils/normalization.dart';
 export 'src/utils/chhankitek_utils.dart';
+export 'src/models/khmer_new_year_dates.dart';

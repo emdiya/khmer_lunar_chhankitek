@@ -9,9 +9,9 @@ int gregorianDaysInYear(int year) {
 }
 
 Iterable<DateTime> buildYearDateRange(int year) sync* {
-  final start = DateTime(year, 1, 1);
   final days = gregorianDaysInYear(year);
   for (var i = 0; i < days; i++) {
-    yield start.add(Duration(days: i));
+    // Advance civil fields rather than elapsed hours across DST changes.
+    yield DateTime(year, 1, i + 1);
   }
 }

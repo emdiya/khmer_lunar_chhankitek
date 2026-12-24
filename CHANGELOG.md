@@ -1,3 +1,35 @@
+## 1.0.3
+
+### Added
+
+- `KhmerLunar.newYear(year)` returns Moha Sankranta, Vanabat, and Laeung Sak
+  civil dates, including both Vanabat days in four-day celebrations.
+
+- Inclusive `KhmerLunar.range` queries for custom calendar periods.
+- JSON-compatible `LunarDay.toJson()` and `LunarMonth.toJson()` maps.
+- `LunarDay.phaseDay` for the day within the waxing or waning phase.
+- Strict civil-date parsing with `KhmerLunar.parseDate` and `fromIsoDate`.
+- Full Khmer lunar text through `formatKhmer`, and Khmer/Latin digit selection
+  through `NumberingSystem` for lunar and Gregorian formatters.
+- `LunarDay.isoDate`, `isKorDay`, and `formatted` convenience getters.
+- `toLatinDigits` for converting Khmer digits while preserving other text.
+
+### Documentation and Tests
+
+- Added cross-platform GitHub CI and tag-triggered pub.dev publishing via OIDC,
+  gated on tests and release metadata validation.
+
+- Added a runnable range, phase-day, and pretty-printed JSON demo with expected
+  output in the README.
+- Added coverage for range boundaries, leap dates, immutable results, JSON
+  schemas and mutation isolation, and phase transitions.
+
+### Fixed
+
+- Keep `buildYearDateRange` on civil dates across daylight-saving transitions.
+
+- Corrected the horse zodiac spelling to `មមី`, matching npm 1.1.0.
+
 ## 1.0.2
 
 ### Fixed

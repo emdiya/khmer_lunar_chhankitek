@@ -92,6 +92,8 @@ void main() {
             }
           }
           expect(KhmerLunar.isSilDay(day.date), day.isUposatha);
+          expect(day.phaseDay, inInclusiveRange(1, 15));
+          expect(day.isKorDay, KhmerLunar.isKorDay(day.date));
           expect(day.isFullMoon, day.lunarDay == 15);
           expect(day.isNewMoon, day.lunarDay == day.lunarMonth.lengthDays);
           if (day.lunarMonth.isLeapMonth) sawLeapMonth = true;

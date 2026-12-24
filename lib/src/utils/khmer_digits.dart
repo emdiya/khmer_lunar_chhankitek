@@ -11,6 +11,18 @@ const List<String> _khmerDigits = <String>[
   '៩',
 ];
 
+/// Digit selection for Khmer date formatters. Names and wording remain Khmer.
+enum NumberingSystem { khmr, latn }
+
+/// Converts Khmer digits to Latin digits, preserving all other characters.
+String toLatinDigits(Object input) {
+  var text = input.toString();
+  for (var digit = 0; digit < _khmerDigits.length; digit++) {
+    text = text.replaceAll(_khmerDigits[digit], '$digit');
+  }
+  return text;
+}
+
 String toKhmerDigits(Object input) {
   final text = input.toString();
   final buffer = StringBuffer();

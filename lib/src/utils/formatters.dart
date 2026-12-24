@@ -1,4 +1,5 @@
 import '../api/options.dart';
+import '../api/chhankitek.dart';
 import '../engine/constant.dart';
 import '../models/lunar_day.dart';
 import 'date_format.dart';
@@ -15,8 +16,20 @@ String formatLunarDate(
   return '$dateText ${day.khmerMonth} BE $beText';
 }
 
-String formatKhmerGregorianDate(DateTime date) {
+/// Full Khmer lunar text, with Khmer digits by default.
+String formatKhmer(
+  DateTime date, {
+  NumberingSystem numberingSystem = NumberingSystem.khmr,
+}) {
+  final text = Chhankitek.toKhmerLunarDateFormat(date).toString();
+  return numberingSystem == NumberingSystem.latn ? toLatinDigits(text) : text;
+}
+
+String formatKhmerGregorianDate(
+  DateTime date, {
+  NumberingSystem numberingSystem = NumberingSystem.khmr,
+}) {
   final khmerMonth = Constant.khmerSolarMonths[date.month];
-  return 'ថ្ងៃទី${toKhmerDigits(date.day)} ខែ$khmerMonth '
-      'ឆ្នាំ${toKhmerDigits(date.year)}';
+  final text = 'ថ្ងៃទី${date.day} ខែ$khmerMonth ឆ្នាំ${date.year}';
+  return numberingSystem == NumberingSystem.khmr ? toKhmerDigits(text) : text;
 }
