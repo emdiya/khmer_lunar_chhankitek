@@ -442,7 +442,7 @@ unmodifiable, and result fields are final.
 ## Continuous Integration and Publishing
 
 GitHub Actions checks formatting, analysis, tests, release versions, and examples.
-CI covers Dart 3.11.0 and stable on Linux, plus stable on macOS and Windows.
+CI covers Dart 3.11.0 and stable on Linux, plus stable on Intel macOS and Windows.
 Additional Linux checks cover timezones, JavaScript compilation, and package
 validation.
 

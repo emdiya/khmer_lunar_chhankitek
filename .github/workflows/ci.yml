@@ -23,7 +23,8 @@ jobs:
             sdk: '3.11.0'
           - os: ubuntu-latest
             sdk: stable
-          - os: macos-latest
+          # Avoid the macOS ARM runner capacity queue.
+          - os: macos-15-intel
             sdk: stable
           - os: windows-latest
             sdk: stable

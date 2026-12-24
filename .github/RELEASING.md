@@ -1,10 +1,12 @@
 # Publishing a release
 
 CI runs on pull requests and pushes to `main`. It checks Dart 3.11.0 and
-stable on Linux, plus stable on macOS and Windows. Checks include analysis,
+stable on Linux, plus stable on Intel macOS and Windows. Checks include analysis,
 tests, release metadata, and examples. Linux stable also runs timezone checks,
 JavaScript compilation, and a package publishing dry-run. Formatting is checked
 with Dart 3.11.0 so changes to newer SDK formatters do not create conflicts.
+
+The macOS job uses `macos-15-intel` to avoid the ARM runner capacity queue.
 
 Pushing a release tag runs the same CI checks again. Only after all checks pass
 does the official Dart publishing workflow upload the package to pub.dev.
